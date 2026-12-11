@@ -47,8 +47,8 @@ async function smQuery(fields: string[], startDate: string, endDate: string): Pr
     start_date: startDate,
     end_date: endDate,
     fields: fields.join(","), // a API espera texto separado por vírgula
-    timezone: "UTC", // horários dos posts em UTC (sem isso a API devolve em outro fuso)
-    settings: { exclude_invalid_accounts: true },
+    // timezone UTC: sem isso a API devolve o horário dos posts em outro fuso
+    settings: { exclude_invalid_accounts: true, timezone: "UTC" },
     max_rows: 10000,
   };
 
@@ -67,6 +67,7 @@ async function smQuery(fields: string[], startDate: string, endDate: string): Pr
   }
   const json = (await res.json()) as any;
 
+  if (fields.includes("timestamp")) console.log(`   [diag] fuso da consulta: ${JSON.stringify(json?.meta?.query?.timezone ?? json?.meta?.query?.settings ?? null)}`);
   const matrix: unknown[][] = json?.data?.data ?? json?.data ?? [];
   if (!Array.isArray(matrix) || matrix.length === 0) return [];
   const rows = (matrix as unknown[][]).slice(1); // remove o cabeçalho
