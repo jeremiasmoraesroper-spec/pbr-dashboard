@@ -134,6 +134,8 @@ export async function collectPackage(
     today,
   );
   log(`Posts coletados: ${postRows.length}`);
+  const newest = postRows.reduce((a, r) => (r.timestamp > (a?.timestamp ?? "") ? r : a), postRows[0]);
+  if (newest) log(`Post mais recente: ${newest.media_id} · ${newest.timestamp}`);
 
   // ---- Reconstrói os snapshots diários (totais de seguidores) ----
   // Geramos 33 dias de snapshots (mais que os 28 da consulta) pra a métrica de

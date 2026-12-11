@@ -47,6 +47,7 @@ async function smQuery(fields: string[], startDate: string, endDate: string): Pr
     start_date: startDate,
     end_date: endDate,
     fields: fields.join(","), // a API espera texto separado por vírgula
+    timezone: "UTC", // horários dos posts em UTC (sem isso a API devolve em outro fuso)
     settings: { exclude_invalid_accounts: true },
     max_rows: 10000,
   };
