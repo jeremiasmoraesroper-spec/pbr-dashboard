@@ -15,13 +15,14 @@ body {
 }
 
 /* Wallboard: na TV (telas grandes) trava em 1 tela sem rolagem.
-   No celular vira coluna rolável. */
+   No celular vira coluna rolável. Em tela larga porém baixa (notebook),
+   mantém a altura mínima do layout e deixa rolar, em vez de sobrepor blocos. */
 .wallboard {
   min-height: 100svh;
 }
 @media (min-width: 1280px) {
   .wallboard {
-    height: 100vh;
+    height: max(100vh, 960px);
     overflow: hidden;
   }
 }

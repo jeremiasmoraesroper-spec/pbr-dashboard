@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, type ReactNode } from "react";
 import { DashboardData } from "@/lib/types";
 import Header from "./Header";
 import Hero from "./Hero";
@@ -16,23 +16,32 @@ import BestTimeHeatmap from "./charts/BestTimeHeatmap";
 
 const REFRESH_MS = 10 * 60 * 1000; // recarrega a tela a cada 10 minutos
 
-export default function Dashboard({ initial }: { initial: DashboardData }) {
-  const [data] = useState(initial);
+export default function Dashboard({
+  initial,
+  headerExtra,
+  autoReload = true,
+}: {
+  initial: DashboardData;
+  headerExtra?: ReactNode;
+  autoReload?: boolean;
+}) {
+  const data = initial;
 
   // Wallboard (site estático): os dados ficam embutidos no HTML gerado no build.
   // Pra TV mostrar o dado novo sem ninguém apertar F5, recarregamos a página inteira
   // de tempos em tempos, com cache-bust (?t=) pra garantir a versão mais recente.
   useEffect(() => {
+    if (!autoReload) return;
     const id = setInterval(() => {
       const base = window.location.href.split("?")[0];
       window.location.replace(`${base}?t=${Date.now()}`);
     }, REFRESH_MS);
     return () => clearInterval(id);
-  }, []);
+  }, [autoReload]);
 
   return (
     <div className="wallboard bg-arena flex flex-col text-white">
-      <Header data={data} />
+      <Header data={data} extra={headerExtra} />
 
       <main className="flex flex-1 flex-col gap-3 p-3 xl:min-h-0 xl:gap-3 xl:p-4 2xl:gap-4 2xl:p-5">
         {/* Linha 1 — destaque seguidores + status da meta */}
